@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Tajawal', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --color-ink-950: #0f172a;
+  --color-ink-900: #16213a;
+  --color-ink-800: #1e293b;
+  --color-ink-700: #334155;
+  --color-ink-600: #475569;
+  --color-ink-500: #64748b;
+  --color-ink-400: #94a3b8;
+  --color-ink-300: #cbd5e1;
+  --color-ink-200: #e2e8f0;
+  --color-ink-100: #eef1f6;
+  --color-ink-50: #f7f9fc;
+
+  --color-brand-950: #1e1b6e;
+  --color-brand-900: #27227e;
+  --color-brand-800: #322b96;
+  --color-brand-700: #3d34ac;
+  --color-brand-600: #4a3fc4;
+  --color-brand-500: #5b4fdb;
+  --color-brand-400: #7b71e4;
+  --color-brand-300: #a49cee;
+  --color-brand-100: #e6e3fb;
+  --color-brand-50: #f2f1fd;
+
+  --color-teal-600: #0d9488;
+  --color-teal-100: #ccfbf1;
+  --color-amber-600: #d97706;
+  --color-amber-100: #fef3c7;
+  --color-rose-600: #e11d48;
+  --color-rose-100: #ffe4e6;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-ink-50);
+  color: var(--color-ink-900);
+}
+
+/* Financial figures use tabular mono numerals — a ledger precision signature */
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-ink-300); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-400); }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; margin: 0 !important; }
+  body { background: white !important; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fade-in-up .25s ease-out; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-ink-100) 25%, var(--color-ink-200) 37%, var(--color-ink-100) 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
